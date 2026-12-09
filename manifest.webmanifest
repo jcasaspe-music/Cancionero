@@ -1,1 +1,1 @@
-{"name":"Cancionero","short_name":"Cancionero","start_url":"./","display":"standalone","background_color":"#f5f0e7","theme_color":"#f5f0e7","description":"Un lector digital minimalista y adaptable.","icons":[]}
+{"name":"Cancionero","short_name":"Cancionero","start_url":"./","scope":"./","display":"standalone","background_color":"#f5f0e7","theme_color":"#f5f0e7","description":"Un lector digital minimalista y adaptable.","icons":[]}
