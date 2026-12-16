@@ -24,3 +24,8 @@ Descomprime y sube/reemplaza todos los archivos y la carpeta `icons` en la raíz
 - Se corrigió el cálculo del AutoScroll para que las velocidades 1x a 5x sean realmente distintas.
 - 3x conserva la velocidad que tenía en la versión anterior.
 - Se acumulan los avances fraccionarios de cada cuadro para evitar que el navegador redondee los movimientos pequeños y anule 1x/2x.
+
+
+### Versión 1.2.0
+- AutoScroll cede el control al usuario al deslizar manualmente hacia atrás o adelante.
+- La reanudación espera a que termine la inercia del desplazamiento (especialmente en iOS), evitando que el avance automático compita con el gesto.
