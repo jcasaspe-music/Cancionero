@@ -1,5 +1,5 @@
 {
-  "version": "1.1.5",
+  "version": "1.1.6",
   "released": "2026-12-16",
-  "notes": "Muestra la versión de Cancionero como una etiqueta compacta junto al nombre de la aplicación."
+  "notes": "Corrección crítica: inicializa la referencia al área de lectura antes de registrar los eventos de AutoScroll."
 }

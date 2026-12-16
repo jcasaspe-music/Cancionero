@@ -1,4 +1,4 @@
-const APP_VERSION='1.1.5';
+const APP_VERSION='1.1.6';
 const CACHE_NAME='cancionero-'+APP_VERSION;
 const CORE=['./','./index.html','./manifest.webmanifest','./version.json'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await cache.addAll(CORE);self.skipWaiting()})()));

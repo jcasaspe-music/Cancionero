@@ -1,20 +1,20 @@
-# Cancionero 1.1.5
+# Cancionero 1.1.6 – Corrección de inicio
 
-## Novedad
-- Muestra el número de versión junto al nombre Cancionero en el encabezado superior, mediante una etiqueta compacta y visible.
-- Actualiza el título del navegador y el mecanismo de comprobación de actualizaciones a la versión 1.1.5.
+## Corrección
+- Corrige un error de orden de inicialización en JavaScript: AutoScroll intentaba registrar eventos sobre el área de lectura antes de que esa referencia estuviera definida.
+- Ese error detenía la ejecución del script principal y dejaba sin conectar los botones de biblioteca, importación, ajustes, menú, temas y AutoScroll.
+- La referencia al área de lectura ahora se inicializa antes de registrar los eventos.
+- Se incrementa la versión del Service Worker para invalidar la caché anterior.
 
-## Incluye todo el proyecto
-- `index.html`
-- `manifest.webmanifest`
-- `sw.js`
-- `version.json`
-- `icons/` con iconos para iOS y Android (incluida la variante maskable).
+## Incluye
+- Proyecto completo: `index.html`, `manifest.webmanifest`, `sw.js`, `version.json`, `README.md`.
+- Carpeta `icons/` con iconos iOS y Android.
 
-## Publicación en GitHub Pages
+## Publicación
 1. Descomprime el ZIP.
 2. Sube/reemplaza todos los archivos y la carpeta `icons` en la raíz del repositorio.
-3. Conserva la estructura de carpetas tal como aparece en el ZIP.
-4. Publica los cambios en `main` y espera a que GitHub Pages termine el despliegue.
+3. Publica en `main`.
+4. Espera a que GitHub Pages termine el despliegue.
+5. Cierra completamente la webapp del iPhone y vuelve a abrirla con conexión.
 
-El paquete conserva AutoScroll, zoom con anclaje por palabra, temas y demás funcionalidades de la versión 1.1.4. La biblioteca local de documentos no se modifica.
+No elimina ni modifica la biblioteca local IndexedDB.
