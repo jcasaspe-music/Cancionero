@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Cancionero: un lector digital minimalista y adaptable.">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Cancionero · v1.1.6</title>
+<title>Cancionero · v1.1.9</title>
 <style>
 :root{--paper:#f5f0e7;--ink:#302b25;--muted:#827869;--line:#ded6c9;--accent:#76664f;--reader-font:21px;--line-height:1.72;--reading-width:690px;--side:clamp(22px,6vw,64px)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}body{font-family:Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}.app{min-height:100dvh}
@@ -22,9 +22,9 @@
 .update-overlay{position:fixed;inset:0;background:#17151288;z-index:30;display:none;align-items:center;justify-content:center;padding:22px;font-family:system-ui,sans-serif}.update-overlay.open{display:flex}.update-card{width:min(100%,390px);background:#fbf8f2;color:#302b25;border-radius:22px;padding:25px 22px;box-shadow:0 18px 60px #0003}.update-icon{font-size:28px;margin-bottom:10px}.update-card h2{font:500 23px Georgia;margin:0 0 9px}.update-card p{font-size:13px;line-height:1.55;color:#756b5d;margin:0 0 18px}.update-actions{display:grid;gap:9px}.update-now{border:0;border-radius:24px;background:#302b25;color:white;padding:13px 16px;font:700 12px system-ui,sans-serif;letter-spacing:.04em}.update-later{border:1px solid #ded6c9;border-radius:24px;background:transparent;color:#302b25;padding:12px 16px;font:600 12px system-ui,sans-serif}
 body.dark{--paper:#24231f;--ink:#eee8dc;--muted:#aaa092;--line:#49453e;--accent:#c7b18e}body.dark .topbar{background:#24231fee}body.dark .book{background:#2d2b26;color:var(--ink)}body.dark .sheet{background:#302e29;color:var(--ink)}body.dark .theme{border-color:#555}body.dark .primary{background:#e9dfcf;color:#29251f}body.dark .more-menu{background:#302e29}body.dark .update-card{background:#302e29;color:#eee8dc}body.dark .update-card p{color:#c0b7a8}body.dark .update-later{color:#eee8dc;border-color:#625c50}
 
-.auto-controls{position:fixed;left:50%;bottom:calc(42px + env(safe-area-inset-bottom));transform:translate(-50%,14px);width:min(calc(100% - 28px),460px);display:flex;align-items:center;gap:10px;padding:9px 11px;background:color-mix(in srgb,var(--paper) 94%,transparent);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #0002;backdrop-filter:blur(14px);z-index:8;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,transform .18s,visibility .18s;font-family:system-ui,sans-serif}
+.auto-controls{touch-action:pan-y;overscroll-behavior:contain;position:fixed;left:50%;bottom:calc(42px + env(safe-area-inset-bottom));transform:translate(-50%,14px);width:min(calc(100% - 28px),460px);display:flex;align-items:center;gap:10px;padding:9px 11px;background:color-mix(in srgb,var(--paper) 94%,transparent);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #0002;backdrop-filter:blur(14px);z-index:8;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,transform .18s,visibility .18s;font-family:system-ui,sans-serif}
 .auto-controls.visible{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
-.auto-play{flex:0 0 auto;min-width:104px;height:40px;border:0;border-radius:13px;background:var(--ink);color:var(--paper);font:600 13px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:7px}
+.auto-controls button{touch-action:manipulation;-webkit-user-select:none;user-select:none}.auto-play{flex:0 0 auto;min-width:104px;height:40px;border:0;border-radius:13px;background:var(--ink);color:var(--paper);font:600 13px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:7px}
 .auto-speeds{display:flex;align-items:center;gap:4px;flex:1;justify-content:space-between}
 .auto-speed{flex:1;min-width:0;height:36px;padding:0 3px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);font:600 12px system-ui,sans-serif}
 .auto-speed.active{background:var(--accent);color:var(--paper);border-color:var(--accent)}
@@ -35,7 +35,7 @@ body.dark{--paper:#24231f;--ink:#eee8dc;--muted:#aaa092;--line:#49453e;--accent:
 </style>  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 </head>
 <body><div class="app" id="app">
-<header class="topbar"><div class="brand"><span class="brand-mark">C</span><span class="brand-name">Cancionero</span><span class="version" id="versionLabel">v1.1.6</span></div><div class="top-actions"><button class="icon-btn" id="libraryBtn" aria-label="Biblioteca" title="Biblioteca">▤</button><button class="icon-btn" id="settingsBtn" aria-label="Ajustes" title="Ajustes">Aa</button><button class="icon-btn" id="moreBtn" aria-label="Más opciones" title="Más opciones">···</button></div></header>
+<header class="topbar"><div class="brand"><span class="brand-mark">C</span><span class="brand-name">Cancionero</span><span class="version" id="versionLabel">v1.1.9</span></div><div class="top-actions"><button class="icon-btn" id="libraryBtn" aria-label="Biblioteca" title="Biblioteca">▤</button><button class="icon-btn" id="settingsBtn" aria-label="Ajustes" title="Ajustes">Aa</button><button class="icon-btn" id="moreBtn" aria-label="Más opciones" title="Más opciones">···</button></div></header>
 <section class="main" id="readerView"><p class="eyebrow" id="chapterLabel" style="display:none"></p><h1 class="doc-title" id="docTitle">El arte de leer</h1><div class="doc-subtitle" id="docSubtitle"></div><article class="content" id="content"><p>Hay historias que merecen ser leídas sin prisa. Cada palabra encuentra su espacio, cada párrafo fluye naturalmente y la lectura se convierte en una experiencia personal.</p><p>No importa el tamaño de la pantalla ni el tamaño de la letra. El contenido se adapta para que puedas concentrarte en lo verdaderamente importante: disfrutar de la lectura.</p><p>Esta es una primera muestra de Cancionero. Puedes probar el gesto de pellizcar con dos dedos para aumentar o reducir el tamaño del texto. Verás cómo las líneas se reorganizan sin saltar a otra página.</p><h2>Leer a tu propio ritmo</h2><p>Desliza hacia arriba para continuar. La lectura es continua y vertical, como debe ser cuando lo único que importa es el texto.</p><p>Cuando cargues tus propios documentos, Cancionero recordará dónde te quedaste y podrás volver a ellos desde tu biblioteca.</p></article></section>
 <section class="library" id="libraryView"><div class="library-head"><div><p class="eyebrow">TU COLECCIÓN</p><h1>Biblioteca</h1></div><button class="primary" id="addBtn">＋ Importar</button></div><input class="hidden-input" id="fileInput" type="file" accept=".txt,.docx,.epub,.pdf, text/plain,application/pdf,application/epub+zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><div class="book-grid" id="bookGrid"></div></section>
 <div class="progress-wrap" id="progressWrap"><div class="progress-inner"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span id="progressPct">0%</span></div></div>
@@ -51,12 +51,12 @@ body.dark{--paper:#24231f;--ink:#eee8dc;--muted:#aaa092;--line:#49453e;--accent:
 </div>
 <div class="more-menu" id="moreMenu" role="dialog" aria-label="Más opciones"><button id="menuLibrary">Volver a la biblioteca</button><button id="menuRestart">Reiniciar lectura</button><button id="menuCheckUpdates">Buscar actualizaciones</button></div>
 <div class="toolbar" id="toolbar"><div class="sheet"><div class="sheet-head"><span>Apariencia de lectura</span><button class="icon-btn" id="closeSettings">×</button></div><div class="setting"><div class="setting-label"><span>Tamaño de letra</span><span id="fontValue">21 px</span></div><input id="fontRange" type="range" min="15" max="38" value="21"></div><div class="setting"><div class="setting-label"><span>Interlineado</span><span id="lineValue">1.72</span></div><input id="lineRange" type="range" min="1.3" max="2.2" step="0.05" value="1.72"></div><div class="setting"><div class="setting-label"><span>Fondo</span></div><div class="themes"><button class="theme" data-theme="light">Claro</button><button class="theme" data-theme="sepia">Sepia</button><button class="theme" data-theme="dark">Oscuro</button></div></div><p style="font-size:11px;color:var(--muted);line-height:1.5">También puedes pellizcar el texto con dos dedos para cambiar su tamaño.</p></div></div>
-<div class="update-overlay" id="updateOverlay"><div class="update-card"><div class="update-icon">✨</div><h2>Hay una nueva versión</h2><p id="updateMessage">Cancionero tiene una actualización disponible con mejoras.</p><div class="update-actions"><button class="update-now" id="updateNow">ACTUALIZAR AHORA</button><button class="update-later" id="updateLater">Más tarde</button></div></div></div>
+<div class="update-overlay" id="updateOverlay"><div class="update-card"><div class="update-icon">♫</div><h2>Una nueva versión de Cancionero</h2><p id="updateMessage">Cancionero tiene una actualización disponible con mejoras.</p><div class="update-actions"><button class="update-now" id="updateNow">ACTUALIZAR AHORA</button><button class="update-later" id="updateLater">Más tarde</button></div></div></div>
 <div class="toast" id="toast"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (()=>{'use strict';
-const APP_VERSION='1.1.6',VERSION_URL='./version.json',$=id=>document.getElementById(id);
+const APP_VERSION='1.1.9',VERSION_URL='./version.json',$=id=>document.getElementById(id);
 const state={docId:null,docs:[],font:21,line:1.72,theme:'light',autoSpeed:3,lastSave:0,updateAvailable:null,updateBusy:false,updateDismissed:false};
 let db,swRegistration;
 const area=$('content');
@@ -86,8 +86,8 @@ function updateProgress(){const max=Math.max(1,document.documentElement.scrollHe
 window.addEventListener('scroll',updateProgress,{passive:true});
 
 // AutoScroll: desplazamiento continuo y controlable durante la interpretación.
-let autoRunning=false,autoFrame=0,autoLastTime=0,autoTouchResume=false,autoTouchStartY=0,autoTouchMoved=false,autoHideTimer=0;
-const speedFactors={1:0.17,2:0.30,3:0.48,4:0.70,5:0.95};
+let autoRunning=false,autoFrame=0,autoLastTime=0,autoTouchResume=false,autoTouchStartY=0,autoTouchMoved=false,autoHideTimer=0,autoScrollPosition=0;
+const speedFactors={1:0.16,2:0.32,3:0.48,4:0.70,5:0.95};
 function autoPixelsPerSecond(){
   const lineHeight=(state.font||21)*(state.line||1.72);
   return lineHeight*(speedFactors[state.autoSpeed]||speedFactors[3]);
@@ -116,6 +116,7 @@ function updateAutoPlayUI(){
 function stopAutoFrame(){
   if(autoFrame){cancelAnimationFrame(autoFrame);autoFrame=0}
   autoLastTime=0;
+  autoScrollPosition=window.scrollY;
 }
 function autoTick(timestamp){
   if(!autoRunning||autoTouchResume)return;
@@ -130,11 +131,13 @@ function autoTick(timestamp){
     toast('Fin del documento');
     return;
   }
-  window.scrollBy(0,Math.min(remaining,autoPixelsPerSecond()*delta/1000));
+  // Acumula fracciones de píxel para evitar que el navegador redondee cada avance
+  // por separado y anule las velocidades bajas o iguale varias velocidades.
+  autoScrollPosition=Math.min(maxScroll,autoScrollPosition+autoPixelsPerSecond()*delta/1000);
+  window.scrollTo(0,Math.round(autoScrollPosition));
   autoFrame=requestAnimationFrame(autoTick);
 }
 function startAutoScroll(){
-  if(!state.docId){toast('Abre una canción para iniciar el desplazamiento.');return}
   const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
   if(window.scrollY>=maxScroll-1){toast('Ya estás al final del documento.');return}
   autoRunning=true;stopAutoFrame();updateAutoPlayUI();showAutoControls();
@@ -148,6 +151,12 @@ function toggleAutoScroll(){
 }
 $('autoPlay').addEventListener('click',e=>{e.stopPropagation();toggleAutoScroll();showAutoControls()});
 $('autoControls').addEventListener('click',e=>e.stopPropagation());
+// Evita que un gesto de zoom iniciado accidentalmente sobre los controles del AutoScroll
+// active el zoom del navegador y deje la interfaz en un estado bloqueado.
+document.addEventListener('gesturestart',e=>{if(!e.target.closest('#content'))e.preventDefault()},{passive:false});
+document.addEventListener('gesturechange',e=>{if(!e.target.closest('#content'))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!e.target.closest('#content'))e.preventDefault()},{passive:false});
+document.addEventListener('wheel',e=>{if(e.ctrlKey&&e.target.closest('#autoControls'))e.preventDefault()},{passive:false});
 document.querySelectorAll('.auto-speed').forEach(button=>button.addEventListener('click',()=>{
   state.autoSpeed=Number(button.dataset.speed);
   updateAutoSpeedUI();saveSettings();showAutoControls();
@@ -167,7 +176,7 @@ function moveManualTouch(e){
 function endManualTouch(e){
   if(e.touches.length===0&&autoTouchResume){
     autoTouchResume=false;
-    if(autoRunning){autoLastTime=0;autoFrame=requestAnimationFrame(autoTick)}
+    if(autoRunning){autoScrollPosition=window.scrollY;autoLastTime=0;autoFrame=requestAnimationFrame(autoTick)}
     showAutoControls();
   }
 }
@@ -182,7 +191,7 @@ area.addEventListener('wheel',()=>{
     clearTimeout(autoHideTimer);
     autoHideTimer=setTimeout(()=>{
       autoTouchResume=false;
-      if(autoRunning){autoLastTime=0;autoFrame=requestAnimationFrame(autoTick)}
+      if(autoRunning){autoScrollPosition=window.scrollY;autoLastTime=0;autoFrame=requestAnimationFrame(autoTick)}
       showAutoControls();
     },650);
   }
@@ -278,10 +287,109 @@ area.addEventListener('touchend',e=>{
 },{passive:true});
 area.addEventListener('touchcancel',()=>{pinchStart=0;pinchAnchor=null;saveSettings()},{passive:true});
 function distance(a,b){return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
-async function checkForUpdate(manual=false){if(!navigator.onLine){if(manual)toast('Conéctate a internet para buscar actualizaciones.');return}try{const r=await fetch(VERSION_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('No se pudo consultar la versión');const remote=await r.json();if(remote.version&&compareVersions(remote.version,APP_VERSION)>0&&!state.updateDismissed){state.updateAvailable=remote.version;$('updateMessage').textContent='Está disponible Cancionero '+remote.version+'. Actualiza para recibir las mejoras.';$('updateOverlay').classList.add('open')}else if(manual)toast('Ya tienes la versión más reciente de Cancionero.')}catch(e){if(manual)toast('No se pudo comprobar la actualización. Inténtalo más tarde.');}}
-function compareVersions(a,b){const aa=String(a).split('.').map(Number),bb=String(b).split('.').map(Number);for(let i=0;i<Math.max(aa.length,bb.length);i++){const d=(aa[i]||0)-(bb[i]||0);if(d)return d>0?1:-1}return 0}
-$('updateLater').onclick=()=>{state.updateDismissed=true;$('updateOverlay').classList.remove('open')};
-$('updateNow').onclick=async()=>{if(state.updateBusy)return;state.updateBusy=true;$('updateNow').textContent='ACTUALIZANDO…';if(!navigator.onLine){toast('Necesitas conexión a internet para actualizar.');state.updateBusy=false;$('updateNow').textContent='ACTUALIZAR AHORA';return}try{if('serviceWorker'in navigator){swRegistration=swRegistration||await navigator.serviceWorker.getRegistration('./');if(swRegistration){await swRegistration.update();if(swRegistration.waiting)swRegistration.waiting.postMessage({type:'SKIP_WAITING'});}}setTimeout(()=>location.reload(),900)}catch(e){location.reload()}};
-if('serviceWorker'in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',async()=>{try{swRegistration=await navigator.serviceWorker.register('./sw.js');checkForUpdate(false);setInterval(()=>checkForUpdate(false),5*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForUpdate(false)});navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload())}catch(e){console.warn('Service worker no disponible',e)}})}
+async function checkForUpdate(manual=false){
+  if(!navigator.onLine){
+    if(manual)toast('Conéctate a internet para buscar actualizaciones.');
+    return;
+  }
+  try{
+    const r=await fetch(VERSION_URL+'?check='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw Error('No se pudo consultar la versión');
+    const remote=await r.json();
+    if(remote.version&&compareVersions(remote.version,APP_VERSION)>0){
+      state.updateAvailable=remote.version;
+      state.updateDismissed=false;
+      $('updateMessage').textContent='Está disponible Cancionero '+remote.version+'. Actualiza para recibir las últimas mejoras.';
+      $('updateNow').textContent='ACTUALIZAR AHORA';
+      $('updateNow').disabled=false;
+      $('updateOverlay').classList.add('open');
+    }else if(manual){
+      toast('Ya tienes la versión más reciente de Cancionero.');
+    }
+  }catch(e){
+    console.warn('No se pudo comprobar la versión',e);
+    if(manual)toast('No se pudo comprobar la actualización. Inténtalo más tarde.');
+  }
+}
+$('updateLater').onclick=()=>{
+  state.updateDismissed=true;
+  $('updateOverlay').classList.remove('open');
+};
+$('updateNow').onclick=async()=>{
+  if(state.updateBusy)return;
+  state.updateBusy=true;
+  $('updateNow').textContent='ACTUALIZANDO…';
+  $('updateNow').disabled=true;
+  if(!navigator.onLine){
+    toast('Necesitas conexión a internet para actualizar.');
+    state.updateBusy=false;
+    $('updateNow').disabled=false;
+    $('updateNow').textContent='ACTUALIZAR AHORA';
+    return;
+  }
+  try{
+    if('serviceWorker'in navigator){
+      swRegistration=swRegistration||await navigator.serviceWorker.getRegistration('./');
+      if(swRegistration){
+        let controllerChanged=false;
+        navigator.serviceWorker.addEventListener('controllerchange',()=>{
+          controllerChanged=true;
+          location.reload();
+        },{once:true});
+        await swRegistration.update();
+        const worker=swRegistration.installing;
+        if(worker){
+          await new Promise(resolve=>{
+            const timeout=setTimeout(resolve,12000);
+            const done=()=>{
+              if(worker.state==='installed'||worker.state==='redundant'){
+                clearTimeout(timeout);
+                worker.removeEventListener('statechange',done);
+                resolve();
+              }
+            };
+            worker.addEventListener('statechange',done);
+            done();
+          });
+        }
+        if(swRegistration.waiting){
+          swRegistration.waiting.postMessage({type:'SKIP_WAITING'});
+          await new Promise(resolve=>setTimeout(resolve,700));
+        }
+        if(controllerChanged)return;
+      }
+    }
+    const url=new URL(location.href);
+    url.searchParams.set('refresh',Date.now().toString());
+    location.replace(url.toString());
+  }catch(e){
+    console.warn('No se pudo activar la actualización mediante Service Worker',e);
+    const url=new URL(location.href);
+    url.searchParams.set('refresh',Date.now().toString());
+    location.replace(url.toString());
+  }
+};
+function installUpdateChecks(){
+  if(!('serviceWorker'in navigator)||!location.protocol.startsWith('http'))return;
+  navigator.serviceWorker.register('./sw.js').then(registration=>{
+    swRegistration=registration;
+    checkForUpdate(false);
+    registration.addEventListener('updatefound',()=>{
+      const worker=registration.installing;
+      if(worker)worker.addEventListener('statechange',()=>{
+        if(worker.state==='installed'&&navigator.serviceWorker.controller)checkForUpdate(false);
+      });
+    });
+    setInterval(()=>checkForUpdate(false),5*60*1000);
+    document.addEventListener('visibilitychange',()=>{
+      if(document.visibilityState==='visible')checkForUpdate(false);
+    });
+    window.addEventListener('focus',()=>checkForUpdate(false));
+    window.addEventListener('pageshow',()=>checkForUpdate(false));
+    window.addEventListener('online',()=>checkForUpdate(false));
+    navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
+  }).catch(e=>console.warn('Service worker no disponible',e));
+}
+window.addEventListener('load',installUpdateChecks,{once:true});
 })();
 </script></body></html>

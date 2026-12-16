@@ -1,20 +1,26 @@
-# Cancionero 1.1.6 – Corrección de inicio
+# Cancionero 1.1.9 – Actualizaciones
 
-## Corrección
-- Corrige un error de orden de inicialización en JavaScript: AutoScroll intentaba registrar eventos sobre el área de lectura antes de que esa referencia estuviera definida.
-- Ese error detenía la ejecución del script principal y dejaba sin conectar los botones de biblioteca, importación, ajustes, menú, temas y AutoScroll.
-- La referencia al área de lectura ahora se inicializa antes de registrar los eventos.
-- Se incrementa la versión del Service Worker para invalidar la caché anterior.
+## Novedades
+- Ventana de actualización con estilo visual de Cancionero.
+- Mensaje con la versión disponible y botones **ACTUALIZAR AHORA** y **Más tarde**.
+- Comprobación al iniciar, al regresar a primer plano, al recuperar conexión y cada cinco minutos.
+- Comprobación adicional cuando el Service Worker detecta una versión nueva.
+- Actualización reforzada: solicita la actualización del Service Worker, activa el worker pendiente y recarga con una URL renovada.
+- Conserva la opción manual «Buscar actualizaciones» del menú.
 
 ## Incluye
-- Proyecto completo: `index.html`, `manifest.webmanifest`, `sw.js`, `version.json`, `README.md`.
-- Carpeta `icons/` con iconos iOS y Android.
+`index.html`, `manifest.webmanifest`, `sw.js`, `version.json`, este README y la carpeta `icons/` completa para iOS y Android. Conserva AutoScroll, zoom con anclaje por palabra, temas y biblioteca local.
 
 ## Publicación
-1. Descomprime el ZIP.
-2. Sube/reemplaza todos los archivos y la carpeta `icons` en la raíz del repositorio.
-3. Publica en `main`.
-4. Espera a que GitHub Pages termine el despliegue.
-5. Cierra completamente la webapp del iPhone y vuelve a abrirla con conexión.
+Descomprime y sube/reemplaza todos los archivos y la carpeta `icons` en la raíz del repositorio. Publica en `main` y espera a GitHub Pages.
 
-No elimina ni modifica la biblioteca local IndexedDB.
+
+### Versión 1.1.8
+- AutoScroll ya no exige tener una canción guardada en la biblioteca: puede iniciar sobre el contenido visible.
+- Se evita que los gestos de zoom del navegador iniciados sobre los controles del AutoScroll bloqueen la interfaz. El zoom táctil personalizado del texto se mantiene.
+
+
+### Versión 1.1.9
+- Se corrigió el cálculo del AutoScroll para que las velocidades 1x a 5x sean realmente distintas.
+- 3x conserva la velocidad que tenía en la versión anterior.
+- Se acumulan los avances fraccionarios de cada cuadro para evitar que el navegador redondee los movimientos pequeños y anule 1x/2x.

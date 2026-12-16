@@ -1,5 +1,5 @@
 {
-  "version": "1.1.6",
+  "version": "1.1.9",
   "released": "2026-12-16",
-  "notes": "Corrección crítica: inicializa la referencia al área de lectura antes de registrar los eventos de AutoScroll."
+  "notes": "AutoScroll con velocidades 1x a 5x diferenciadas y acumulación precisa de fracciones de píxel; 3x conserva la velocidad anterior."
 }
