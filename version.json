@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.2.1",
   "released": "2026-12-16",
-  "notes": "AutoScroll permite navegar manualmente hacia atrás o adelante sin competir con el desplazamiento táctil o la inercia del navegador; reanuda después de una breve pausa."
+  "notes": "Se corrigió la comprobación manual de actualizaciones añadiendo el comparador de versiones que faltaba y mejorando la gestión de consultas."
 }

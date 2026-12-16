@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Cancionero: un lector digital minimalista y adaptable.">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Cancionero · v1.2.0</title>
+<title>Cancionero · v1.2.1</title>
 <style>
 :root{--paper:#f5f0e7;--ink:#302b25;--muted:#827869;--line:#ded6c9;--accent:#76664f;--reader-font:21px;--line-height:1.72;--reading-width:690px;--side:clamp(22px,6vw,64px)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}body{font-family:Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer}.app{min-height:100dvh}
@@ -35,7 +35,7 @@ body.dark{--paper:#24231f;--ink:#eee8dc;--muted:#aaa092;--line:#49453e;--accent:
 </style>  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 </head>
 <body><div class="app" id="app">
-<header class="topbar"><div class="brand"><span class="brand-mark">C</span><span class="brand-name">Cancionero</span><span class="version" id="versionLabel">v1.2.0</span></div><div class="top-actions"><button class="icon-btn" id="libraryBtn" aria-label="Biblioteca" title="Biblioteca">▤</button><button class="icon-btn" id="settingsBtn" aria-label="Ajustes" title="Ajustes">Aa</button><button class="icon-btn" id="moreBtn" aria-label="Más opciones" title="Más opciones">···</button></div></header>
+<header class="topbar"><div class="brand"><span class="brand-mark">C</span><span class="brand-name">Cancionero</span><span class="version" id="versionLabel">v1.2.1</span></div><div class="top-actions"><button class="icon-btn" id="libraryBtn" aria-label="Biblioteca" title="Biblioteca">▤</button><button class="icon-btn" id="settingsBtn" aria-label="Ajustes" title="Ajustes">Aa</button><button class="icon-btn" id="moreBtn" aria-label="Más opciones" title="Más opciones">···</button></div></header>
 <section class="main" id="readerView"><p class="eyebrow" id="chapterLabel" style="display:none"></p><h1 class="doc-title" id="docTitle">El arte de leer</h1><div class="doc-subtitle" id="docSubtitle"></div><article class="content" id="content"><p>Hay historias que merecen ser leídas sin prisa. Cada palabra encuentra su espacio, cada párrafo fluye naturalmente y la lectura se convierte en una experiencia personal.</p><p>No importa el tamaño de la pantalla ni el tamaño de la letra. El contenido se adapta para que puedas concentrarte en lo verdaderamente importante: disfrutar de la lectura.</p><p>Esta es una primera muestra de Cancionero. Puedes probar el gesto de pellizcar con dos dedos para aumentar o reducir el tamaño del texto. Verás cómo las líneas se reorganizan sin saltar a otra página.</p><h2>Leer a tu propio ritmo</h2><p>Desliza hacia arriba para continuar. La lectura es continua y vertical, como debe ser cuando lo único que importa es el texto.</p><p>Cuando cargues tus propios documentos, Cancionero recordará dónde te quedaste y podrás volver a ellos desde tu biblioteca.</p></article></section>
 <section class="library" id="libraryView"><div class="library-head"><div><p class="eyebrow">TU COLECCIÓN</p><h1>Biblioteca</h1></div><button class="primary" id="addBtn">＋ Importar</button></div><input class="hidden-input" id="fileInput" type="file" accept=".txt,.docx,.epub,.pdf, text/plain,application/pdf,application/epub+zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><div class="book-grid" id="bookGrid"></div></section>
 <div class="progress-wrap" id="progressWrap"><div class="progress-inner"><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span id="progressPct">0%</span></div></div>
@@ -56,8 +56,14 @@ body.dark{--paper:#24231f;--ink:#eee8dc;--muted:#aaa092;--line:#49453e;--accent:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (()=>{'use strict';
-const APP_VERSION='1.2.0',VERSION_URL='./version.json',$=id=>document.getElementById(id);
+const APP_VERSION='1.2.1',VERSION_URL='./version.json',$=id=>document.getElementById(id);
 const state={docId:null,docs:[],font:21,line:1.72,theme:'light',autoSpeed:3,lastSave:0,updateAvailable:null,updateBusy:false,updateDismissed:false};
+function compareVersions(a,b){
+  const parse=v=>String(v).trim().replace(/^v/i,'').split(/[.+-]/).slice(0,3).map(n=>Number.parseInt(n,10)||0);
+  const av=parse(a),bv=parse(b);
+  for(let i=0;i<3;i++){if((av[i]||0)>(bv[i]||0))return 1;if((av[i]||0)<(bv[i]||0))return -1}
+  return 0;
+}
 let db,swRegistration;
 const area=$('content');
 const request=indexedDB.open('cancionero-db',1);request.onupgradeneeded=()=>{const d=request.result;d.createObjectStore('docs',{keyPath:'id'});d.createObjectStore('settings',{keyPath:'key'});};request.onsuccess=async()=>{db=request.result;await loadSettings();await refreshLibrary();};request.onerror=()=>toast('No se pudo iniciar el almacenamiento local.');
@@ -303,11 +309,14 @@ area.addEventListener('touchend',e=>{
 },{passive:true});
 area.addEventListener('touchcancel',()=>{pinchStart=0;pinchAnchor=null;saveSettings()},{passive:true});
 function distance(a,b){return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+let updateCheckInProgress=false;
 async function checkForUpdate(manual=false){
+  if(updateCheckInProgress){if(manual)toast('Ya se está buscando una actualización…');return}
   if(!navigator.onLine){
     if(manual)toast('Conéctate a internet para buscar actualizaciones.');
     return;
   }
+  updateCheckInProgress=true;
   try{
     const r=await fetch(VERSION_URL+'?check='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw Error('No se pudo consultar la versión');
@@ -325,6 +334,8 @@ async function checkForUpdate(manual=false){
   }catch(e){
     console.warn('No se pudo comprobar la versión',e);
     if(manual)toast('No se pudo comprobar la actualización. Inténtalo más tarde.');
+  }finally{
+    updateCheckInProgress=false;
   }
 }
 $('updateLater').onclick=()=>{

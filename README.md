@@ -29,3 +29,8 @@ Descomprime y sube/reemplaza todos los archivos y la carpeta `icons` en la raíz
 ### Versión 1.2.0
 - AutoScroll cede el control al usuario al deslizar manualmente hacia atrás o adelante.
 - La reanudación espera a que termine la inercia del desplazamiento (especialmente en iOS), evitando que el avance automático compita con el gesto.
+
+
+### Versión 1.2.1
+- Se corrigió la opción «Buscar actualizaciones»: faltaba la función que compara la versión instalada con la publicada.
+- Se añadió control de consultas simultáneas y feedback al usuario.
